@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Example</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+    }
+
+    /* Navigation Menu */
+    nav {
+        background-color: #333;
+        color: white;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 15px 0;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        color: #ffcc00;
+    }
+
+    /* Container sections */
+    section {
+        padding: 30px;
+        background: white;
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #333;
+    }
+
+    /* Forms */
+    form {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        gap: 10px;
+    }
+    input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    button {
+        padding: 10px;
+        border: none;
+        background: #333;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #555;
+    }
+
+    /* Lists */
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    ul li {
+        background: #eee;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation Menu -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Product Items</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#about">About Us</a>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+    <h2>Welcome to Our Website</h2>
+    <p>Explore our products, manage your orders, and connect with customer support easily.</p>
+</section>
+
+<!-- Registration Form -->
+<section id="register">
+    <h2>User Registration</h2>
+    <form id="registrationForm">
+        <input type="text" id="regName" placeholder="Enter your name">
+        <input type="email" id="regEmail" placeholder="Enter your email">
+        <input type="password" id="regPassword" placeholder="Enter password">
+        <button type="button" onclick="validateRegistration()">Register</button>
+    </form>
+</section>
+
+<!-- Login Form -->
+<section id="login">
+    <h2>User Login</h2>
+    <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+        <input type="password" id="loginPassword" placeholder="Enter password">
+        <button type="button" onclick="validateLogin()">Login</button>
+    </form>
+</section>
+
+<!-- Orders and Other Lists -->
+<section id="dashboard">
+    <h2>My Account</h2>
+    <h3>Orders List</h3>
+    <ul>
+        <li>Order #1001 - Delivered</li>
+        <li>Order #1002 - Pending</li>
+    </ul>
+
+    <h3>Wishlist</h3>
+    <ul>
+        <li>Wireless Headphones</li>
+        <li>Smart Watch</li>
+    </ul>
+
+    <h3>Comments & Reviews</h3>
+    <ul>
+        <li>"Great product! Fast delivery!"</li>
+        <li>"Quality could be improved."</li>
+    </ul>
+
+    <h3>Customer Care & Reporting</h3>
+    <ul>
+        <li>Email: support@website.com</li>
+        <li>Phone: +91 9876543210</li>
+        <li>Report an Issue: <a href="#contact">Click Here</a></li>
+    </ul>
+</section>
+
+<!-- Contact Us -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: contact@website.com</p>
+    <p>Phone: +91 1234567890</p>
+</section>
+
+<!-- About Us -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>We are a customer-focused e-commerce company dedicated to providing the best quality products and services to our users.</p>
+</section>
+
+<script>
+    // Registration Form Validation
+    function validateRegistration() {
+        let name = document.getElementById("regName").value;
+        let email = document.getElementById("regEmail").value;
+        let password = document.getElementById("regPassword").value;
+
+        if (name === "" || email === "" || password === "") {
+            alert("All fields are required!");
+        } else if (!email.includes("@")) {
+            alert("Please enter a valid email address.");
+        } else if (password.length < 6) {
+            alert("Password must be at least 6 characters long.");
+        } else {
+            alert("Registration successful!");
+        }
+    }
+
+    // Login Form Validation
+    function validateLogin() {
+        let email = document.getElementById("loginEmail").value;
+        let password = document.getElementById("loginPassword").value;
+
+        if (email === "" || password === "") {
+            alert("Please fill out both fields.");
+        } else if (!email.includes("@")) {
+            alert("Enter a valid email.");
+        } else {
+            alert("Login successful!");
+        }
+    }
+</script>
+
+</body>
+</html>
